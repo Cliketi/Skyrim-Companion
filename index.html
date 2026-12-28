@@ -20,243 +20,406 @@
 </head>
 
 <body>
+<div id="app">
 
-  <div id="app">
+  <!-- EN-TÊTE -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-symbol">ᛟ</div>
+      <div>
+        <h1>SKYRIM COMPANION</h1>
+        <p>Votre compagnon de Bordeciel</p>
+      </div>
+    </div>
 
-    <!-- EN-TÊTE -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-symbol">ᛟ</div>
-        <div>
-          <h1>SKYRIM COMPANION</h1>
-          <p>Votre compagnon de Bordeciel</p>
+    <button class="icon-button" id="settings-button" aria-label="Paramètres">
+      ⚙
+    </button>
+  </header>
+
+  <!-- RECHERCHE -->
+  <section class="search-section">
+    <input
+      type="search"
+      id="global-search"
+      placeholder="Rechercher un objet, un lieu, une quête..."
+      aria-label="Recherche globale"
+    >
+  </section>
+
+  <main id="main-content">
+
+    <!-- ACCUEIL -->
+    <section class="view active" id="view-home">
+
+      <div class="home-hero">
+        <div class="hero-content">
+          <p class="eyebrow">BIENVENUE EN BORDÉCIEL</p>
+          <h2>Votre aventure.<br>Votre légende.</h2>
+          <p class="muted">
+            Gardez une trace de vos découvertes, préparez vos prochaines
+            aventures et façonnez votre propre histoire.
+          </p>
         </div>
+        <div class="hero-decoration">ᛟ</div>
       </div>
 
-      <button class="icon-button" id="settings-button"
-        aria-label="Paramètres">
-        ⚙
-      </button>
-    </header>
-
-    <!-- RECHERCHE -->
-    <section class="search-section">
-      <input
-        type="search"
-        id="global-search"
-        placeholder="Rechercher un objet, un lieu, une quête..."
-        aria-label="Recherche globale"
-      >
-    </section>
-
-    <!-- CONTENU PRINCIPAL -->
-    <main id="main-content">
-
-      <!-- ACCUEIL -->
-      <section class="view active" id="view-home">
-
-        <div class="welcome-section">
-          <p class="eyebrow">BIENVENUE EN BORDÉCIEL</p>
-          <h2>Préparez votre prochaine aventure.</h2>
-          <p class="muted">
-            Retrouvez vos personnages, vos découvertes
-            et vos objectifs.
-          </p>
+      <article class="panel character-panel">
+        <div class="panel-heading">
+          <span class="eyebrow">PERSONNAGE ACTIF</span>
+          <span class="status-indicator">Actif</span>
         </div>
 
-        <article class="panel character-panel">
-          <div class="panel-heading">
-            <span class="eyebrow">PERSONNAGE ACTIF</span>
-            <span class="status-indicator">Actif</span>
+        <div class="character-showcase">
+          <div class="character-emblem">♙</div>
+          <div class="character-information">
+            <h2 id="active-character-name">Mon personnage</h2>
+            <p id="active-character-summary" class="muted">
+              Votre aventure commence ici.
+            </p>
           </div>
+        </div>
 
-          <h2 id="active-character-name">
-            Mon personnage
-          </h2>
+        <button class="primary-button" data-open="characters">
+          Gérer mes personnages
+        </button>
+      </article>
 
-          <p id="active-character-summary" class="muted">
-            Votre aventure commence ici.
-          </p>
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">VOTRE UNIVERS</p>
+            <h2>Explorer Bordeciel</h2>
+          </div>
+        </div>
 
-          <button class="primary-button" data-open="characters">
-            Gérer mes personnages
+        <div class="dashboard-grid">
+
+          <button class="dashboard-card encyclopedia-card" data-open="encyclopedia">
+            <span class="card-icon">ᚠ</span>
+            <strong>Encyclopédie</strong>
+            <small>Connaissances et découvertes</small>
           </button>
-        </article>
 
-        <section class="dashboard-section">
-          <div class="section-heading">
-            <h2>Votre aventure</h2>
-          </div>
+          <button class="dashboard-card atlas-card" data-open="atlas">
+            <span class="card-icon">⌖</span>
+            <strong>Atlas</strong>
+            <small>Terres et lieux à explorer</small>
+          </button>
 
-          <div class="dashboard-grid">
+          <button class="dashboard-card equipment-card" data-open="equipment">
+            <span class="card-icon">⚔</span>
+            <strong>Équipement</strong>
+            <small>Armes, armures et artefacts</small>
+          </button>
 
-            <button class="dashboard-card" data-open="encyclopedia">
-              <span class="card-icon">📖</span>
-              <strong>Encyclopédie</strong>
-              <small>Connaissances et découvertes</small>
-            </button>
+          <button class="dashboard-card workshop-card" data-open="workshop">
+            <span class="card-icon">⚒</span>
+            <strong>Atelier</strong>
+            <small>Artisanat et propriétés</small>
+          </button>
 
-            <button class="dashboard-card" data-open="atlas">
-              <span class="card-icon">🗺️</span>
-              <strong>Atlas</strong>
-              <small>Explorez Bordeciel</small>
-            </button>
+        </div>
+      </section>
 
-            <button class="dashboard-card" data-open="equipment">
-              <span class="card-icon">⚔️</span>
-              <strong>Équipement</strong>
-              <small>Armes et armures</small>
-            </button>
-
-            <button class="dashboard-card" data-open="workshop">
-              <span class="card-icon">⚒️</span>
-              <strong>Atelier</strong>
-              <small>Artisanat et propriétés</small>
-            </button>
-
-          </div>
-        </section>
-
-        <section class="panel">
-          <div class="section-heading">
+      <section class="panel objectives-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PROGRESSION</p>
             <h2>Mes objectifs</h2>
           </div>
-          <p class="muted">
-            Vos objectifs personnels apparaîtront ici.
-          </p>
-        </section>
+          <span class="panel-symbol">✧</span>
+        </div>
+        <p class="muted">
+          Vos objectifs personnels apparaîtront ici.
+        </p>
+      </section>
 
-        <section class="panel">
-          <div class="section-heading">
+      <section class="panel roadmap-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ÉVOLUTION DU PERSONNAGE</p>
             <h2>Feuille de route du build</h2>
           </div>
-          <p class="muted">
-            Vos recommandations de progression apparaîtront ici
-            si vous activez cette fonctionnalité.
-          </p>
-        </section>
-
+          <span class="panel-symbol">⌁</span>
+        </div>
+        <p class="muted">
+          Vos recommandations de progression apparaîtront ici
+          si vous activez cette fonctionnalité.
+        </p>
       </section>
 
-      <!-- ENCYCLOPÉDIE -->
-      <section class="view" id="view-encyclopedia">
-        <p class="eyebrow">CONNAISSANCES</p>
+    </section>
+
+    <!-- ENCYCLOPÉDIE -->
+    <section class="view" id="view-encyclopedia">
+
+      <div class="view-banner encyclopedia-banner">
+        <p class="eyebrow">SAVOIR ET CONNAISSANCES</p>
         <h2>Encyclopédie</h2>
         <p class="muted">
-          Retrouvez les connaissances de Skyrim.
+          Tout ce qu'il faut connaître sur les terres de Bordeciel.
         </p>
-        <div class="placeholder-grid">
-          <div class="panel">Alchimie</div>
-          <div class="panel">Ingrédients</div>
-          <div class="panel">Créatures</div>
-          <div class="panel">Quêtes</div>
-          <div class="panel">Factions</div>
-          <div class="panel">Secrets</div>
-        </div>
-      </section>
+      </div>
 
-      <!-- ATLAS -->
-      <section class="view" id="view-atlas">
+      <div class="section-heading">
+        <h2>Bibliothèque de Bordeciel</h2>
+      </div>
+
+      <div class="placeholder-grid">
+
+        <article class="panel encyclopedia-tile">
+          <span class="card-icon">⚗</span>
+          <h3>Alchimie</h3>
+          <p class="muted">Potions et effets</p>
+        </article>
+
+        <article class="panel encyclopedia-tile">
+          <span class="card-icon">❖</span>
+          <h3>Ingrédients</h3>
+          <p class="muted">Plantes et ressources</p>
+        </article>
+
+        <article class="panel encyclopedia-tile">
+          <span class="card-icon">♞</span>
+          <h3>Créatures</h3>
+          <p class="muted">Faune et ennemis</p>
+        </article>
+
+        <article class="panel encyclopedia-tile">
+          <span class="card-icon">📜</span>
+          <h3>Quêtes</h3>
+          <p class="muted">Histoires et missions</p>
+        </article>
+
+        <article class="panel encyclopedia-tile">
+          <span class="card-icon">⚑</span>
+          <h3>Factions</h3>
+          <p class="muted">Guildes et organisations</p>
+        </article>
+
+        <article class="panel encyclopedia-tile">
+          <span class="card-icon">✧</span>
+          <h3>Secrets</h3>
+          <p class="muted">Mystères et trésors</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ATLAS -->
+    <section class="view" id="view-atlas">
+
+      <div class="view-banner atlas-banner">
         <p class="eyebrow">EXPLORATION</p>
         <h2>Atlas de Bordeciel</h2>
         <p class="muted">
-          Carte générale, exploration personnelle et comparaison.
+          Découvrez le monde et suivez votre progression géographique.
         </p>
-        <div class="panel">
+      </div>
+
+      <article class="panel atlas-map-panel">
+        <span class="eyebrow">CARTE DU MONDE</span>
+        <div class="map-placeholder">
+          <span class="map-symbol">⌖</span>
           <h3>Carte générale</h3>
           <p class="muted">La carte complète sera intégrée ici.</p>
         </div>
-        <div class="panel">
-          <h3>Carte personnelle</h3>
-          <p class="muted">Suivez les découvertes de votre personnage.</p>
-        </div>
-        <div class="panel">
-          <h3>Comparaison des cartes</h3>
-          <p class="muted">Comparez l'exploration de plusieurs personnages.</p>
-        </div>
-      </section>
+      </article>
 
-      <!-- ÉQUIPEMENT -->
-      <section class="view" id="view-equipment">
+      <article class="panel">
+        <p class="eyebrow">VOTRE EXPLORATION</p>
+        <h3>Carte personnelle</h3>
+        <p class="muted">
+          Suivez les découvertes et les lieux explorés par votre personnage.
+        </p>
+      </article>
+
+      <article class="panel">
+        <p class="eyebrow">OUTIL DE COMPARAISON</p>
+        <h3>Comparer les cartes</h3>
+        <p class="muted">
+          Comparez l'exploration de plusieurs personnages
+          et visualisez leurs différences.
+        </p>
+      </article>
+
+    </section>
+
+    <!-- ÉQUIPEMENT -->
+    <section class="view" id="view-equipment">
+
+      <div class="view-banner equipment-banner">
         <p class="eyebrow">ARSENAL</p>
         <h2>Équipement</h2>
         <p class="muted">
-          Armes, armures, enchantements et artefacts.
+          Préparez votre équipement et composez vos configurations.
         </p>
-      </section>
+      </div>
 
-      <!-- PERSONNAGES -->
-      <section class="view" id="view-characters">
+      <article class="panel">
+        <span class="card-icon">⚔</span>
+        <h3>Armes</h3>
+        <p class="muted">Arcs, épées, dagues et autres armes.</p>
+      </article>
+
+      <article class="panel">
+        <span class="card-icon">⬡</span>
+        <h3>Armures</h3>
+        <p class="muted">Armures légères, lourdes et vêtements.</p>
+      </article>
+
+      <article class="panel">
+        <span class="card-icon">✧</span>
+        <h3>Enchantements</h3>
+        <p class="muted">Effets magiques et combinaisons.</p>
+      </article>
+
+      <article class="panel">
+        <span class="card-icon">♜</span>
+        <h3>Artefacts et objets uniques</h3>
+        <p class="muted">Objets rares et équipements remarquables.</p>
+      </article>
+
+    </section>
+
+    <!-- PERSONNAGES -->
+    <section class="view" id="view-characters">
+
+      <div class="view-banner characters-banner">
         <p class="eyebrow">VOS AVENTURIERS</p>
         <h2>Personnages</h2>
         <p class="muted">
-          Gérez vos profils et construisez vos personnages.
+          Chaque héros possède sa propre aventure et sa progression.
         </p>
-        <div id="character-list"></div>
-        <button class="primary-button" id="add-character-button">
-          + Créer un personnage
-        </button>
-      </section>
+      </div>
 
-      <!-- ATELIER -->
-      <section class="view" id="view-workshop">
-        <p class="eyebrow">FABRICATION</p>
+      <div class="section-heading">
+        <h2>Mes profils</h2>
+      </div>
+
+      <div id="character-list"></div>
+
+      <button class="primary-button" id="add-character-button">
+        + Créer un personnage
+      </button>
+
+    </section>
+
+    <!-- ATELIER -->
+    <section class="view" id="view-workshop">
+
+      <div class="view-banner workshop-banner">
+        <p class="eyebrow">ARTISANAT ET CRÉATION</p>
         <h2>Atelier</h2>
         <p class="muted">
-          Alchimie, forgeage, enchantement et propriétés.
+          Développez vos talents et gérez vos ressources.
         </p>
-      </section>
+      </div>
 
-      <!-- PARAMÈTRES -->
-      <section class="view" id="view-settings">
+      <article class="panel">
+        <span class="card-icon">⚗</span>
+        <h3>Alchimie</h3>
+        <p class="muted">
+          Ingrédients, recettes, potions et poisons.
+        </p>
+      </article>
+
+      <article class="panel">
+        <span class="card-icon">⚒</span>
+        <h3>Forgeage</h3>
+        <p class="muted">
+          Fabrication, amélioration et matériaux.
+        </p>
+      </article>
+
+      <article class="panel">
+        <span class="card-icon">✧</span>
+        <h3>Enchantement</h3>
+        <p class="muted">
+          Âmes, enchantements et équipements magiques.
+        </p>
+      </article>
+
+      <article class="panel">
+        <span class="card-icon">⌂</span>
+        <h3>Propriétés</h3>
+        <p class="muted">
+          Maisons, plantations, ressources et aménagements.
+        </p>
+      </article>
+
+    </section>
+
+    <!-- PARAMÈTRES -->
+    <section class="view" id="view-settings">
+
+      <div class="view-banner settings-banner">
         <p class="eyebrow">APPLICATION</p>
         <h2>Paramètres</h2>
         <p class="muted">
-          Préférences, sauvegardes et personnalisation.
+          Gérez vos préférences et vos données personnelles.
         </p>
-        <div class="panel">
-          <h3>Sauvegardes</h3>
-          <p class="muted">
-            Exportation et restauration des données à venir.
-          </p>
-        </div>
-      </section>
+      </div>
 
-    </main>
+      <article class="panel">
+        <h3>Préférences</h3>
+        <p class="muted">
+          Personnalisation de votre expérience.
+        </p>
+      </article>
 
-    <!-- NAVIGATION PRINCIPALE -->
-    <nav class="bottom-navigation" aria-label="Navigation principale">
+      <article class="panel">
+        <h3>Sauvegardes</h3>
+        <p class="muted">
+          Exportation et restauration des données à venir.
+        </p>
+      </article>
 
-      <button class="nav-button active" data-view="home">
-        <span>⌂</span>
-        <small>Accueil</small>
-      </button>
+      <article class="panel">
+        <h3>À propos</h3>
+        <p class="muted">
+          Skyrim Companion — Votre compagnon personnel de Bordeciel.
+        </p>
+      </article>
 
-      <button class="nav-button" data-view="encyclopedia">
-        <span>📖</span>
-        <small>Savoir</small>
-      </button>
+    </section>
 
-      <button class="nav-button" data-view="atlas">
-        <span>🗺️</span>
-        <small>Atlas</small>
-      </button>
+  </main>
 
-      <button class="nav-button" data-view="characters">
-        <span>♙</span>
-        <small>Héros</small>
-      </button>
+  <!-- NAVIGATION PRINCIPALE -->
+  <nav class="bottom-navigation" aria-label="Navigation principale">
 
-      <button class="nav-button" data-view="settings">
-        <span>☰</span>
-        <small>Menu</small>
-      </button>
+    <button class="nav-button active" data-view="home">
+      <span>⌂</span>
+      <small>Accueil</small>
+    </button>
 
-    </nav>
+    <button class="nav-button" data-view="encyclopedia">
+      <span>ᚠ</span>
+      <small>Savoir</small>
+    </button>
 
-  </div>
+    <button class="nav-button" data-view="atlas">
+      <span>⌖</span>
+      <small>Atlas</small>
+    </button>
 
-  <script src="./app.js"></script>
+    <button class="nav-button" data-view="characters">
+      <span>♙</span>
+      <small>Héros</small>
+    </button>
+
+    <button class="nav-button" data-view="settings">
+      <span>☰</span>
+      <small>Menu</small>
+    </button>
+
+  </nav>
+
+</div>
+
+<script src="./app.js"></script>
 
 </body>
 </html>
