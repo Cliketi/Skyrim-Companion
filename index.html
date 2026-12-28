@@ -511,6 +511,56 @@
         + Créer un personnage
       </button>
 
+<div class="panel character-form-panel" id="character-form" hidden>
+  <div class="section-heading">
+    <span class="eyebrow">NOUVEAU PERSONNAGE</span>
+    <h3>Créer un personnage</h3>
+    <p class="muted">
+      Définis les premières informations de ton aventurier.
+    </p>
+  </div>
+
+  <label for="character-name">Nom du personnage</label>
+  <input
+    type="text"
+    id="character-name"
+    placeholder="Ex. : Eirik"
+    maxlength="40"
+  >
+
+  <label for="character-race">Race</label>
+  <select id="character-race">
+    <option value="">Choisir une race</option>
+    <option value="Argonien">Argonien</option>
+    <option value="Bréton">Bréton</option>
+    <option value="Elfe noir">Elfe noir</option>
+    <option value="Elfe des bois">Elfe des bois</option>
+    <option value="Haut-elfe">Haut-elfe</option>
+    <option value="Impérial">Impérial</option>
+    <option value="Khajiit">Khajiit</option>
+    <option value="Nordique">Nordique</option>
+    <option value="Orque">Orque</option>
+    <option value="Rougegarde">Rougegarde</option>
+  </select>
+
+  <label for="character-roleplay">Roleplay (facultatif)</label>
+  <input
+    type="text"
+    id="character-roleplay"
+    placeholder="Ex. : Mage-guerrier"
+    maxlength="60"
+  >
+
+  <div class="panel-actions">
+    <button class="primary-button" id="save-character-button" type="button">
+      Créer le personnage
+    </button>
+    <button class="secondary-button" id="cancel-character-button" type="button">
+      Annuler
+    </button>
+  </div>
+</div>
+      
       <div class="panel character-profile-panel" id="character-profile">
   <div class="section-heading">
     <div>
