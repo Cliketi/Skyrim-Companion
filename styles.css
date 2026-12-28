@@ -1200,3 +1200,168 @@ input {
     padding: 16px;
   }
 }
+
+
+/* =========================================
+   ENCYCLOPÉDIE — ARCHIVES NORDIQUES
+   ========================================= */
+
+.encyclopedia-intro {
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.encyclopedia-intro h2 {
+  color: #e4d1a7;
+  font-size: 1.8rem;
+  margin: 8px 0;
+  letter-spacing: 0.04em;
+}
+
+.encyclopedia-search {
+  margin: 18px 0;
+}
+
+.encyclopedia-search label {
+  display: block;
+  margin-bottom: 9px;
+  color: #c4a66e;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+.encyclopedia-search input {
+  width: 100%;
+  padding: 14px;
+  color: #eadcc0;
+  background: #182329;
+  border: 1px solid rgba(190, 157, 99, 0.55);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.encyclopedia-search input::placeholder {
+  color: #899397;
+}
+
+.encyclopedia-feature {
+  overflow: hidden;
+  border: 1px solid #aa8954;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #e1d0aa, #bba77e);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.encyclopedia-feature-art {
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #e4d1a7;
+  background:
+    radial-gradient(ellipse at center, rgba(174, 143, 87, 0.32), transparent 65%),
+    linear-gradient(145deg, #394a4c, #172329);
+  border-bottom: 1px solid #a88a5b;
+}
+
+.encyclopedia-feature-art span {
+  font-size: 3.8rem;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.encyclopedia-feature-art small {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+
+.encyclopedia-feature-content {
+  padding: 18px;
+  color: #30291f;
+}
+
+.encyclopedia-feature-content .eyebrow {
+  color: #79613d;
+}
+
+.encyclopedia-feature-content h3 {
+  margin: 7px 0;
+  color: #382d20;
+  font-size: 1.25rem;
+}
+
+.encyclopedia-feature-content .muted {
+  color: #5d5140;
+}
+
+.encyclopedia-heading {
+  margin: 26px 0 15px;
+}
+
+.encyclopedia-heading h3 {
+  color: #e4d1a7;
+}
+
+.encyclopedia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.encyclopedia-card {
+  min-width: 0;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 9px;
+  color: #e6d5b3;
+  background:
+    linear-gradient(145deg, rgba(70, 76, 65, 0.4), transparent),
+    #202c2e;
+  border: 1px solid rgba(183, 151, 94, 0.55);
+  border-radius: 5px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.encyclopedia-card:active {
+  transform: scale(0.98);
+}
+
+.encyclopedia-card-symbol {
+  color: #c7a66c;
+  font-size: 2rem;
+}
+
+.encyclopedia-card strong {
+  font-size: 0.9rem;
+}
+
+.encyclopedia-card small {
+  color: #aeb5ae;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.encyclopedia-discovery {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid rgba(183, 151, 94, 0.4);
+  background: linear-gradient(145deg, #202c2e, #141e23);
+}
+
+@media (max-width: 340px) {
+  .encyclopedia-grid {
+    gap: 8px;
+  }
+
+  .encyclopedia-card {
+    min-height: 130px;
+    padding: 10px 6px;
+  }
+}
