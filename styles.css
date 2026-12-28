@@ -966,30 +966,18 @@ input {
 }
 
 .home-hero-enhanced::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  opacity: 0.9;
-  background:
-    linear-gradient(
-      145deg,
-      transparent 48%,
-      #263b49 48.2%,
-      #263b49 55%,
-      transparent 55.2%
-    ),
-    linear-gradient(
-      35deg,
-      transparent 43%,
-      #354d5b 43.2%,
-      #354d5b 53%,
-      transparent 53.2%
-    ),
-    linear-gradient(
-      155deg,
-      transparent 56%,
-      #71858a 56.2%,
-      #71858a 61%,
-      transparent 61.2%
-    );
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(10, 20, 29, 0.18) 72%,
+    rgba(8, 15, 22, 0.72) 100%
+  );
+  opacity: 1;
 }
 
 .hero-artwork {
@@ -997,27 +985,20 @@ input {
   inset: 0;
   z-index: -1;
   overflow: hidden;
+
   background:
     linear-gradient(
-      155deg,
-      transparent 49%,
-      #152b3a 49.2%,
-      #152b3a 64%,
-      transparent 64.2%
+      180deg,
+      transparent 42%,
+      rgba(12, 24, 34, 0.15) 70%,
+      rgba(8, 15, 22, 0.65) 100%
     ),
     linear-gradient(
-      25deg,
-      transparent 45%,
-      #263f50 45.2%,
-      #263f50 62%,
-      transparent 62.2%
-    ),
-    linear-gradient(
-      145deg,
-      transparent 60%,
-      #819196 60.2%,
-      #819196 63%,
-      transparent 63.2%
+      180deg,
+      #172b3b 0%,
+      #344f60 48%,
+      #91a4a8 76%,
+      #263c49 100%
     );
 }
 
