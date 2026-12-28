@@ -470,4 +470,15 @@ function initializeApp() {
   );
 }
 
-initializeApp();
+initializeApp();if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(() => {
+        console.log("Skyrim Companion : mode hors connexion activé.");
+      })
+      .catch((error) => {
+        console.error("Erreur du service worker :", error);
+      });
+  });
+}
