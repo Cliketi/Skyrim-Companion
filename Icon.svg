@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="100" fill="#17211f"/>
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#c5a45b" stroke-width="12"/>
+  <circle cx="256" cy="256" r="145" fill="none" stroke="#c5a45b" stroke-width="3" opacity=".5"/>
+  <path d="M256 83 L285 221 L429 256 L285 291 L256 429 L227 291 L83 256 L227 221 Z" fill="#c5a45b"/>
+  <circle cx="256" cy="256" r="24" fill="#17211f"/>
+  <path d="M256 145 L269 243 L367 256 L269 269 L256 367 L243 269 L145 256 L243 243 Z" fill="#e9d8a6"/>
+  <circle cx="256" cy="256" r="10" fill="#17211f"/>
+</svg>
