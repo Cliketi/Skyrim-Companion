@@ -198,6 +198,21 @@ function loadData() {
 }
 
 let appData = loadData();
+function validateActiveCharacter() {
+  const characters = appData.characters || [];
+
+  if (characters.length === 0) {
+    return;
+  }
+
+  const activeCharacterExists = characters.some(
+    character => character.id === appData.activeCharacterId
+  );
+
+  if (!activeCharacterExists) {
+    appData.activeCharacterId = characters[0].id;
+  }
+}
 
 function saveData() {
   try {
@@ -660,6 +675,7 @@ document
   ?.addEventListener("click", exportCharacterData);
 
 function initializeApp() {
+  validateActiveCharacter();
   updateDashboard();
   renderCharacterList();
   saveData();
