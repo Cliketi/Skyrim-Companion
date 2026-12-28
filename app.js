@@ -421,6 +421,7 @@ function renderCharacterList() {
   );
 
   container.replaceChildren();
+   renderCharacterProfile();
 
   appData.characters.forEach(character => {
     const item = document.createElement("article");
@@ -465,6 +466,103 @@ function renderCharacterList() {
     item.append(title, details, active, selectButton);
     container.appendChild(item);
   });
+}
+
+function renderCharacterProfile() {
+  const content = document.getElementById(
+    "character-profile-content"
+  );
+
+  if (!content) return;
+
+  const character = getActiveCharacter();
+
+  if (!character) return;
+
+  const identity = character.identity || {};
+  const build = character.build || {};
+  const skills = character.skills || {};
+
+  content.replaceChildren();
+
+  function addSection(title, rows) {
+    const section = document.createElement("section");
+    section.className = "profile-section";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+
+    const grid = document.createElement("div");
+    grid.className = "profile-grid";
+
+    rows.forEach(([label, value]) => {
+      const item = document.createElement("div");
+      item.className = "profile-stat";
+
+      const name = document.createElement("span");
+      name.textContent = label;
+
+      const detail = document.createElement("strong");
+      detail.textContent = value;
+
+      item.append(name, detail);
+      grid.appendChild(item);
+    });
+
+    section.append(heading, grid);
+    content.appendChild(section);
+  }
+
+  addSection("Identité", [
+    ["Nom", identity.name || "Non renseigné"],
+    ["Race", identity.race || "Non renseignée"],
+    ["Niveau", String(identity.level ?? "—")],
+    ["Difficulté", identity.difficulty || "Non renseignée"],
+    ["Pierre gardienne", identity.standingStone || "Non renseignée"],
+    ["Roleplay", identity.roleplay || "Non renseigné"]
+  ]);
+
+  addSection("Spécialisation", [
+    ["Archétype", build.archetype || "Non défini"],
+    ["Style de jeu", build.playStyle || "Non renseigné"],
+    [
+      "Compétences principales",
+      build.mainSkills?.join(", ") || "Non définies"
+    ],
+    [
+      "Compétences secondaires",
+      build.secondarySkills?.join(", ") || "Non définies"
+    ]
+  ]);
+
+  const skillNames = [
+    ["archery", "Archerie"],
+    ["sneak", "Furtivité"],
+    ["oneHanded", "Arme à une main"],
+    ["twoHanded", "Arme à deux mains"],
+    ["block", "Parade"],
+    ["heavyArmor", "Armure lourde"],
+    ["lightArmor", "Armure légère"],
+    ["smithing", "Forgeage"],
+    ["alchemy", "Alchimie"],
+    ["enchanting", "Enchantement"],
+    ["restoration", "Restauration"],
+    ["destruction", "Destruction"],
+    ["illusion", "Illusion"],
+    ["conjuration", "Conjuration"],
+    ["alteration", "Altération"],
+    ["speech", "Éloquence"],
+    ["lockpicking", "Crochetage"],
+    ["pickpocket", "Pickpocket"]
+  ];
+
+  addSection(
+    "Les 18 compétences",
+    skillNames.map(([key, label]) => [
+      label,
+      String(skills[key] ?? "—") + (skills[key] !== undefined ? " / 100" : "")
+    ])
+  );
 }
 
 /* =========================================
