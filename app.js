@@ -531,6 +531,35 @@ document
    INITIALISATION
    ========================================= */
 
+function exportCharacterData() {
+  const backup = {
+    ...appData,
+    exportedAt: new Date().toISOString(),
+    appName: "Skyrim Companion"
+  };
+
+  const json = JSON.stringify(backup, null, 2);
+  const blob = new Blob([json], {
+    type: "application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "skyrim-companion-sauvegarde.json";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
+
+document
+  .getElementById("export-data-button")
+  ?.addEventListener("click", exportCharacterData);
+
 function initializeApp() {
   updateDashboard();
   renderCharacterList();
