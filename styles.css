@@ -495,3 +495,333 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================
+   SKYRIM COMPANION — REFONTE NORDIQUE OFFICIELLE
+   Direction artistique validée : hybride nordique
+   ===================================================== */
+
+:root {
+  --bg: #101714;
+  --bg-soft: #151e19;
+  --panel: #1b2821;
+  --panel-light: #293a2f;
+  --gold: #bd9d60;
+  --gold-light: #e5c98e;
+  --text: #f0eadc;
+  --muted: #a9ad9f;
+  --border: rgba(205, 174, 111, .34);
+  --shadow: 0 10px 28px rgba(0, 0, 0, .34);
+}
+
+/* FOND GÉNÉRAL */
+
+html {
+  background: #0c120f;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(80, 105, 78, .23), transparent 48%),
+    linear-gradient(180deg, #121b16, #0d1410 75%);
+  letter-spacing: .1px;
+}
+
+/* EN-TÊTE */
+
+.app-header {
+  position: relative;
+  padding-top: 21px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #0c120f, #17221b);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+}
+
+.app-header::after {
+  position: absolute;
+  right: 12%;
+  bottom: -1px;
+  left: 12%;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.brand-symbol {
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #304333, #111a14);
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 5px 15px rgba(0,0,0,.3);
+}
+
+.brand h1 {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1.8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+
+.icon-button {
+  border-radius: 13px;
+  background: linear-gradient(145deg, #293a2f, #17221b);
+  box-shadow: inset 0 1px rgba(255,255,255,.05);
+}
+
+/* RECHERCHE */
+
+.search-section input {
+  min-height: 48px;
+  padding-left: 17px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(8, 13, 10, .72);
+  box-shadow: inset 0 2px 7px rgba(0,0,0,.28);
+}
+
+.search-section input:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(189,157,96,.12);
+}
+
+/* TITRES ET TYPOGRAPHIE */
+
+.view > h2,
+.welcome-section h2 {
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+.view > h2 {
+  font-size: 29px;
+}
+
+.welcome-section h2 {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 2.2px;
+}
+
+/* PANNEAUX */
+
+.panel {
+  position: relative;
+  padding: 19px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background:
+    linear-gradient(145deg, rgba(43,60,48,.96), rgba(23,34,27,.98));
+  box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.045);
+}
+
+.panel::before {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 23px;
+  height: 23px;
+  content: "";
+  border-top: 1px solid rgba(229,201,142,.35);
+  border-right: 1px solid rgba(229,201,142,.35);
+  pointer-events: none;
+}
+
+.panel h3 {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+/* FICHE PERSONNAGE */
+
+.character-panel {
+  padding: 22px;
+  border: 1px solid rgba(219,185,119,.58);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(191,157,91,.18), transparent 48%),
+    linear-gradient(140deg, #354b39, #1d2c22 72%);
+  box-shadow: 0 12px 30px rgba(0,0,0,.34),
+              inset 0 1px rgba(255,255,255,.08);
+}
+
+.character-panel h2 {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.status-indicator {
+  border-color: rgba(142,182,154,.4);
+  background: rgba(10,22,14,.25);
+}
+
+/* BOUTONS */
+
+.primary-button {
+  min-height: 43px;
+  padding: 11px 18px;
+  border: 1px solid #d5b879;
+  border-radius: 10px;
+  color: #171b14;
+  background: linear-gradient(135deg, #e0c58c, #ad8b4e);
+  box-shadow: 0 5px 14px rgba(0,0,0,.22),
+              inset 0 1px rgba(255,255,255,.3);
+  font-weight: 700;
+}
+
+.primary-button:active {
+  transform: scale(.98);
+  filter: brightness(1.08);
+}
+
+/* CARTES DE L'ACCUEIL */
+
+.dashboard-section {
+  margin-top: 29px;
+}
+
+.section-heading h2 {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.dashboard-grid {
+  gap: 11px;
+}
+
+.dashboard-card {
+  position: relative;
+  min-height: 139px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(189,157,96,.12), transparent 52%),
+    linear-gradient(145deg, #293a2f, #18241d);
+  box-shadow: 0 7px 18px rgba(0,0,0,.23),
+              inset 0 1px rgba(255,255,255,.045);
+}
+
+.dashboard-card::after {
+  position: absolute;
+  right: -17px;
+  bottom: -22px;
+  width: 68px;
+  height: 68px;
+  content: "";
+  border: 1px solid rgba(205,174,111,.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dashboard-card strong {
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+.card-icon {
+  color: var(--gold-light);
+  font-size: 27px;
+}
+
+.dashboard-card small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.dashboard-card:active {
+  border-color: var(--gold-light);
+  background: #344a39;
+}
+
+/* CATÉGORIES DE L'ENCYCLOPÉDIE */
+
+.placeholder-grid {
+  gap: 11px;
+}
+
+.placeholder-grid .panel {
+  min-height: 95px;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--border);
+  background:
+    linear-gradient(145deg, #344536, #1c2921);
+  color: var(--gold-light);
+  font-family: Georgia, serif;
+  box-shadow: var(--shadow-soft, 0 7px 18px rgba(0,0,0,.22));
+}
+
+/* LISTE DES PERSONNAGES */
+
+.character-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #293a2f, #19251e);
+  box-shadow: 0 7px 18px rgba(0,0,0,.2);
+}
+
+/* NAVIGATION INFÉRIEURE */
+
+.bottom-navigation {
+  padding-top: 11px;
+  border-top: 1px solid rgba(205,174,111,.4);
+  background: rgba(12,18,14,.97);
+  box-shadow: 0 -8px 26px rgba(0,0,0,.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-button {
+  min-height: 49px;
+  border-radius: 11px;
+  transition: color .2s ease, background .2s ease;
+}
+
+.nav-button.active {
+  color: var(--gold-light);
+  background: linear-gradient(180deg, rgba(189,157,96,.15), transparent);
+}
+
+.nav-button.active span {
+  transform: translateY(-2px);
+}
+
+.nav-button small {
+  font-weight: 600;
+}
+
+/* PETITS ÉCRANS */
+
+@media (max-width: 380px) {
+  .welcome-section h2 {
+    font-size: 27px;
+  }
+
+  .dashboard-card {
+    min-height: 128px;
+  }
+}
+
+/* ACCESSIBILITÉ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
