@@ -54,11 +54,120 @@
 <section class="view active" id="view-home">
 
   <div class="home-hero home-hero-enhanced">
-    <div class="hero-artwork" aria-hidden="true">
-      <div class="hero-artwork-overlay"></div>
-      <span class="hero-rune">ᛟ</span>
-      <span class="hero-location">LES TERRES DE BORDECIEL</span>
-    </div>
+    
+<div class="hero-artwork" aria-hidden="true">
+
+  <svg class="nordic-landscape"
+       viewBox="0 0 1200 650"
+       preserveAspectRatio="xMidYMid slice"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="nordicSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#101c30"/>
+        <stop offset="55%" stop-color="#344e65"/>
+        <stop offset="100%" stop-color="#a1b3b5"/>
+      </linearGradient>
+
+      <linearGradient id="distantMountain" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a9bac0"/>
+        <stop offset="100%" stop-color="#526d80"/>
+      </linearGradient>
+
+      <linearGradient id="middleMountain" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#718a9a"/>
+        <stop offset="100%" stop-color="#263e53"/>
+      </linearGradient>
+
+      <linearGradient id="frontMountain" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#34495a"/>
+        <stop offset="100%" stop-color="#111e2b"/>
+      </linearGradient>
+
+      <linearGradient id="snow" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f0f0e9"/>
+        <stop offset="100%" stop-color="#aebfc2"/>
+      </linearGradient>
+    </defs>
+
+    <!-- CIEL -->
+    <rect width="1200" height="650" fill="url(#nordicSky)"/>
+
+    <!-- LUMIÈRE À L'HORIZON -->
+    <ellipse cx="600" cy="390" rx="480" ry="115"
+             fill="#d0d9d4" opacity=".16"/>
+
+    <!-- MONTAGNES LOINTAINES -->
+    <path d="M0 430 L120 310 L205 365 L340 190
+             L420 285 L545 125 L650 280
+             L770 175 L900 330 L1030 205
+             L1200 370 L1200 650 L0 650Z"
+          fill="url(#distantMountain)"/>
+
+    <!-- NEIGE DES SOMMETS LOINTAINS -->
+    <path d="M285 260 L340 190 L390 250 L360 235
+             L340 246 L320 224Z
+             M490 190 L545 125 L610 230
+             L575 205 L548 214 L530 190Z
+             M725 235 L770 175 L825 255
+             L790 230 L770 240 L750 220Z
+             M980 260 L1030 205 L1080 275
+             L1045 252 L1028 262 L1012 245Z"
+          fill="url(#snow)" opacity=".88"/>
+
+    <!-- RELIEFS INTERMÉDIAIRES -->
+    <path d="M0 480 L150 350 L245 430 L385 285
+             L500 410 L650 255 L780 415
+             L930 300 L1080 440 L1200 350
+             L1200 650 L0 650Z"
+          fill="url(#middleMountain)"/>
+
+    <!-- CRÊTES ENNEIGÉES -->
+    <path d="M330 345 L385 285 L440 355
+             L402 332 L383 342 L367 325Z
+             M585 320 L650 255 L710 335
+             L675 310 L650 322 L630 295Z
+             M875 350 L930 300 L990 375
+             L950 350 L930 360 L912 340Z"
+          fill="#d7e0df" opacity=".88"/>
+
+    <!-- PREMIER PLAN -->
+    <path d="M0 535 L135 440 L260 515
+             L405 405 L535 525 L680 395
+             L810 510 L960 400 L1080 505
+             L1200 430 L1200 650 L0 650Z"
+          fill="url(#frontMountain)"/>
+
+    <!-- OMBRES ET PENTES -->
+    <path d="M135 440 L260 515 L405 405
+             L330 485 L260 515 L205 475Z
+             M680 395 L810 510 L960 400
+             L870 485 L810 510 L750 455Z"
+          fill="#101d2a" opacity=".72"/>
+
+    <!-- NEIGE DU PREMIER PLAN -->
+    <path d="M350 455 L405 405 L455 460
+             L425 440 L405 450 L390 430Z
+             M900 455 L960 400 L1015 465
+             L980 442 L960 450 L945 430Z"
+          fill="#b9c9c9" opacity=".82"/>
+
+    <!-- BRUME -->
+    <path d="M0 470 Q300 430 600 475
+             T1200 460 L1200 535
+             Q900 500 600 530
+             T0 535Z"
+          fill="#b8c8c8" opacity=".12"/>
+
+  </svg>
+
+  <div class="hero-artwork-overlay"></div>
+
+  <span class="hero-rune">ᛟ</span>
+  <span class="hero-location">LES TERRES DE BORDÉCIEL</span>
+
+</div>
+
 
     <div class="hero-content">
       <p class="eyebrow">CHRONIQUES DU NORD</p>
