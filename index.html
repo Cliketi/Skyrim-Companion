@@ -50,106 +50,121 @@
   <main id="main-content">
 
     <!-- ACCUEIL -->
-    <section class="view active" id="view-home">
+    
+<section class="view active" id="view-home">
 
-      <div class="home-hero">
-        <div class="hero-content">
-          <p class="eyebrow">BIENVENUE EN BORDÉCIEL</p>
-          <h2>Votre aventure.<br>Votre légende.</h2>
-          <p class="muted">
-            Gardez une trace de vos découvertes, préparez vos prochaines
-            aventures et façonnez votre propre histoire.
-          </p>
-        </div>
-        <div class="hero-decoration">ᛟ</div>
+  <div class="home-hero home-hero-enhanced">
+    <div class="hero-artwork" aria-hidden="true">
+      <div class="hero-artwork-overlay"></div>
+      <span class="hero-rune">ᛟ</span>
+      <span class="hero-location">LES TERRES DE BORDÉCIEL</span>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow">CHRONIQUES DU NORD</p>
+      <h2>Votre aventure.<br>Votre légende.</h2>
+      <p class="muted">
+        Chaque voyage écrit une histoire.
+        Chaque découverte forge une légende.
+      </p>
+      <span class="hero-divider">✦ ━━━━━ ✦</span>
+    </div>
+  </div>
+
+  <article class="panel character-panel character-panel-enhanced">
+    <div class="panel-heading">
+      <span class="eyebrow">VOTRE VOYAGEUR</span>
+      <span class="status-indicator">Actif</span>
+    </div>
+
+    <div class="character-showcase">
+      <div class="character-emblem character-emblem-enhanced">♙</div>
+      <div class="character-information">
+        <p class="eyebrow">PERSONNAGE ACTIF</p>
+        <h2 id="active-character-name">Mon personnage</h2>
+        <p id="active-character-summary" class="muted">
+          Votre aventure commence ici.
+        </p>
       </div>
+    </div>
 
-      <article class="panel character-panel">
-        <div class="panel-heading">
-          <span class="eyebrow">PERSONNAGE ACTIF</span>
-          <span class="status-indicator">Actif</span>
-        </div>
+    <div class="character-panel-ornament">✧ ━━━━━━━━━ ✧</div>
 
-        <div class="character-showcase">
-          <div class="character-emblem">♙</div>
-          <div class="character-information">
-            <h2 id="active-character-name">Mon personnage</h2>
-            <p id="active-character-summary" class="muted">
-              Votre aventure commence ici.
-            </p>
-          </div>
-        </div>
+    <button class="primary-button" data-open="characters">
+      Gérer mes personnages
+    </button>
+  </article>
 
-        <button class="primary-button" data-open="characters">
-          Gérer mes personnages
-        </button>
-      </article>
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">VOTRE UNIVERS</p>
+        <h2>Explorer Bordeciel</h2>
+        <p class="muted">Les savoirs et les richesses du Nord.</p>
+      </div>
+    </div>
 
-      <section class="dashboard-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">VOTRE UNIVERS</p>
-            <h2>Explorer Bordeciel</h2>
-          </div>
-        </div>
+    <div class="dashboard-grid">
 
-        <div class="dashboard-grid">
+      <button class="dashboard-card encyclopedia-card" data-open="encyclopedia">
+        <span class="card-icon">ᚠ</span>
+        <strong>Encyclopédie</strong>
+        <small>Créatures, objets et découvertes</small>
+      </button>
 
-          <button class="dashboard-card encyclopedia-card" data-open="encyclopedia">
-            <span class="card-icon">ᚠ</span>
-            <strong>Encyclopédie</strong>
-            <small>Connaissances et découvertes</small>
-          </button>
+      <button class="dashboard-card atlas-card" data-open="atlas">
+        <span class="card-icon">⌖</span>
+        <strong>Atlas</strong>
+        <small>Terres, cités et lieux secrets</small>
+      </button>
 
-          <button class="dashboard-card atlas-card" data-open="atlas">
-            <span class="card-icon">⌖</span>
-            <strong>Atlas</strong>
-            <small>Terres et lieux à explorer</small>
-          </button>
+      <button class="dashboard-card equipment-card" data-open="equipment">
+        <span class="card-icon">⚔</span>
+        <strong>Équipement</strong>
+        <small>Armes, armures et artefacts</small>
+      </button>
 
-          <button class="dashboard-card equipment-card" data-open="equipment">
-            <span class="card-icon">⚔</span>
-            <strong>Équipement</strong>
-            <small>Armes, armures et artefacts</small>
-          </button>
+      <button class="dashboard-card workshop-card" data-open="workshop">
+        <span class="card-icon">⚒</span>
+        <strong>Atelier</strong>
+        <small>Artisanat et propriétés</small>
+      </button>
 
-          <button class="dashboard-card workshop-card" data-open="workshop">
-            <span class="card-icon">⚒</span>
-            <strong>Atelier</strong>
-            <small>Artisanat et propriétés</small>
-          </button>
+    </div>
+  </section>
 
-        </div>
-      </section>
+  <section class="panel objectives-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">VOTRE DESTIN</p>
+        <h2>Mes objectifs</h2>
+      </div>
+      <span class="panel-symbol">✧</span>
+    </div>
+    <div class="panel-ornament">━━━━━━━━ ✦ ━━━━━━━━</div>
+    <p class="muted">
+      Vos objectifs personnels et vos prochaines étapes
+      apparaîtront ici.
+    </p>
+  </section>
 
-      <section class="panel objectives-panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">PROGRESSION</p>
-            <h2>Mes objectifs</h2>
-          </div>
-          <span class="panel-symbol">✧</span>
-        </div>
-        <p class="muted">
-          Vos objectifs personnels apparaîtront ici.
-        </p>
-      </section>
+  <section class="panel roadmap-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">ÉVOLUTION DU PERSONNAGE</p>
+        <h2>Feuille de route du build</h2>
+      </div>
+      <span class="panel-symbol">⌁</span>
+    </div>
+    <div class="panel-ornament">━━━━━━━━ ✦ ━━━━━━━━</div>
+    <p class="muted">
+      Retrouvez ici vos recommandations et vos pistes
+      de progression.
+    </p>
+  </section>
 
-      <section class="panel roadmap-panel">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">ÉVOLUTION DU PERSONNAGE</p>
-            <h2>Feuille de route du build</h2>
-          </div>
-          <span class="panel-symbol">⌁</span>
-        </div>
-        <p class="muted">
-          Vos recommandations de progression apparaîtront ici
-          si vous activez cette fonctionnalité.
-        </p>
-      </section>
+</section>
 
-    </section>
 
     <!-- ENCYCLOPÉDIE -->
     <section class="view" id="view-encyclopedia">
