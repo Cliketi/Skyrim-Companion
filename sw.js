@@ -1,7 +1,7 @@
 
 "use strict";
 
-const CACHE_NAME = "skyrim-companion-v5";
+const CACHE_NAME = "skyrim-companion-v6";
 
 const APP_SHELL = [
   "./",
