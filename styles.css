@@ -950,19 +950,12 @@ input {
 
 .home-hero-enhanced::before {
   z-index: -1;
-  background:
-    linear-gradient(
-      180deg,
-      transparent 30%,
-      rgba(10, 20, 29, 0.20) 65%,
-      rgba(8, 15, 22, 0.88) 100%
-    ),
-    linear-gradient(
-      132deg,
-      transparent 35%,
-      rgba(210, 222, 220, 0.12) 36%,
-      transparent 37%
-    );
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(10, 20, 29, 0.20) 65%,
+    rgba(8, 15, 22, 0.88) 100%
+  );
 }
 
 .home-hero-enhanced::after {
