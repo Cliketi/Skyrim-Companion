@@ -296,6 +296,77 @@ document.querySelectorAll("[data-open]").forEach(button => {
   });
 });
 
+/* =========================================
+   NAVIGATION DE L'ENCYCLOPÉDIE
+   ========================================= */
+
+const encyclopediaCategories = {
+  creatures: {
+    title: "Créatures",
+    description: "Découvrez les animaux, monstres, morts-vivants et dragons qui peuplent Bordéciel."
+  },
+  characters: {
+    title: "Personnages",
+    description: "Explorez les peuples, les factions et les figures importantes de Bordéciel."
+  },
+  weapons: {
+    title: "Armes et armures",
+    description: "Retrouvez les armes, les protections, les équipements et les artefacts."
+  },
+  alchemy: {
+    title: "Alchimie",
+    description: "Consultez les ingrédients, leurs propriétés et les recettes alchimiques."
+  },
+  locations: {
+    title: "Lieux",
+    description: "Partez à la découverte des villes, villages, ruines et donjons."
+  },
+  books: {
+    title: "Livres et savoirs",
+    description: "Découvrez les ouvrages, les légendes et l'histoire de Bordéciel."
+  }
+};
+
+const encyclopediaSection = document.getElementById("view-encyclopedia");
+const encyclopediaCategoryView = document.getElementById("encyclopedia-category-view");
+const encyclopediaCategoryTitle = document.getElementById("encyclopedia-category-title");
+const encyclopediaCategoryDescription = document.getElementById("encyclopedia-category-description");
+const encyclopediaCategoryEntries = document.getElementById("encyclopedia-category-entries");
+const encyclopediaBackButton = document.getElementById("encyclopedia-back-button");
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click", () => {
+    const category = encyclopediaCategories[button.dataset.category];
+
+    if (!category || !encyclopediaSection || !encyclopediaCategoryView) {
+      return;
+    }
+
+    encyclopediaCategoryTitle.textContent = category.title;
+    encyclopediaCategoryDescription.textContent = category.description;
+
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "muted";
+    emptyMessage.textContent = "Les fiches de cette catégorie seront ajoutées ici progressivement.";
+
+    encyclopediaCategoryEntries.replaceChildren(emptyMessage);
+
+    encyclopediaSection.classList.add("category-open");
+    encyclopediaCategoryView.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+if (encyclopediaBackButton) {
+  encyclopediaBackButton.addEventListener("click", () => {
+    encyclopediaCategoryView.hidden = true;
+    encyclopediaSection.classList.remove("category-open");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 /* Paramètres */
 
 document
