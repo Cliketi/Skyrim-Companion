@@ -175,6 +175,43 @@ function createInitialData() {
    STOCKAGE LOCAL
    ========================================= */
 
+function mergeMissingData(defaults, saved) {
+  if (Array.isArray(defaults)) {
+    return Array.isArray(saved) ? saved : defaults;
+  }
+
+  if (
+    defaults !== null &&
+    typeof defaults === "object"
+  ) {
+    if (
+      saved === null ||
+      typeof saved !== "object" ||
+      Array.isArray(saved)
+    ) {
+      return defaults;
+    }
+
+    const result = {
+      ...defaults,
+      ...saved
+    };
+
+    for (const key of Object.keys(defaults)) {
+      result[key] = mergeMissingData(
+        defaults[key],
+        saved[key]
+      );
+    }
+
+    return result;
+  }
+
+  return saved === undefined || saved === null
+    ? defaults
+    : saved;
+}
+
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -187,11 +224,54 @@ function loadData() {
         Array.isArray(data.characters) &&
         data.characters.length > 0
       ) {
-        return data;
+        const defaultData = createInitialData();
+
+        const characters = data.characters.map(
+          (savedCharacter, index) => {
+            const identity = savedCharacter?.identity || {};
+
+            const defaultCharacter = createCharacter(
+              identity.name || `Personnage ${index + 1}`,
+              {
+                race: identity.race,
+                level: identity.level,
+                difficulty: identity.difficulty,
+                roleplay: identity.roleplay
+              }
+            );
+
+            return mergeMissingData(
+              defaultCharacter,
+              savedCharacter
+            );
+          }
+        );
+
+        const restoredData = mergeMissingData(
+          defaultData,
+          {
+            ...data,
+            characters
+          }
+        );
+
+        if (
+          !characters.some(
+            character =>
+              character.id === restoredData.activeCharacterId
+          )
+        ) {
+          restoredData.activeCharacterId = characters[0].id;
+        }
+
+        return restoredData;
       }
     }
   } catch (error) {
-    console.error("Erreur de lecture des données :", error);
+    console.error(
+      "Erreur de lecture des données :",
+      error
+    );
   }
 
   return createInitialData();
