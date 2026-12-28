@@ -289,60 +289,100 @@
 
 
     <!-- ENCYCLOPÉDIE -->
-    <section class="view" id="view-encyclopedia">
+<section class="view" id="view-encyclopedia">
 
-      <div class="view-banner encyclopedia-banner">
-        <p class="eyebrow">SAVOIR ET CONNAISSANCES</p>
-        <h2>Encyclopédie</h2>
-        <p class="muted">
-          Tout ce qu'il faut connaître sur les terres de Bordeciel.
-        </p>
-      </div>
+  <div class="section-intro encyclopedia-intro">
+    <p class="eyebrow">LES ARCHIVES DE BORDÉCIEL</p>
+    <h2>Encyclopédie</h2>
+    <p class="muted">
+      Explorez les connaissances, les merveilles
+      et les mystères des terres nordiques.
+    </p>
+    <div class="panel-ornament">━━━━━━ ✦ ━━━━━━</div>
+  </div>
 
-      <div class="section-heading">
-        <h2>Bibliothèque de Bordeciel</h2>
-      </div>
+  <div class="encyclopedia-search">
+    <label for="encyclopedia-search-input">RECHERCHER DANS LES ARCHIVES</label>
+    <input
+      id="encyclopedia-search-input"
+      type="search"
+      placeholder="Nom, objet, créature, lieu..."
+    >
+  </div>
 
-      <div class="placeholder-grid">
+  <div class="encyclopedia-feature">
+    <div class="encyclopedia-feature-art">
+      <span>ᚠ</span>
+      <small>LE SAVOIR ANCESTRAL</small>
+    </div>
+    <div class="encyclopedia-feature-content">
+      <p class="eyebrow">GRIMOIRE DU VOYAGEUR</p>
+      <h3>Les secrets du Nord</h3>
+      <p class="muted">
+        Un recueil de découvertes consacré aux habitants,
+        aux trésors et aux secrets de Bordéciel.
+      </p>
+    </div>
+  </div>
 
-        <article class="panel encyclopedia-tile">
-          <span class="card-icon">⚗</span>
-          <h3>Alchimie</h3>
-          <p class="muted">Potions et effets</p>
-        </article>
+  <div class="section-heading encyclopedia-heading">
+    <div>
+      <p class="eyebrow">SOMMAIRE</p>
+      <h3>Explorer les connaissances</h3>
+    </div>
+  </div>
 
-        <article class="panel encyclopedia-tile">
-          <span class="card-icon">❖</span>
-          <h3>Ingrédients</h3>
-          <p class="muted">Plantes et ressources</p>
-        </article>
+  <div class="encyclopedia-grid">
 
-        <article class="panel encyclopedia-tile">
-          <span class="card-icon">♞</span>
-          <h3>Créatures</h3>
-          <p class="muted">Faune et ennemis</p>
-        </article>
+    <button class="encyclopedia-card" data-category="creatures">
+      <span class="encyclopedia-card-symbol">♜</span>
+      <strong>Créatures</strong>
+      <small>Faune, monstres et dragons</small>
+    </button>
 
-        <article class="panel encyclopedia-tile">
-          <span class="card-icon">📜</span>
-          <h3>Quêtes</h3>
-          <p class="muted">Histoires et missions</p>
-        </article>
+    <button class="encyclopedia-card" data-category="characters">
+      <span class="encyclopedia-card-symbol">♙</span>
+      <strong>Personnages</strong>
+      <small>Peuples, factions et figures</small>
+    </button>
 
-        <article class="panel encyclopedia-tile">
-          <span class="card-icon">⚑</span>
-          <h3>Factions</h3>
-          <p class="muted">Guildes et organisations</p>
-        </article>
+    <button class="encyclopedia-card" data-category="weapons">
+      <span class="encyclopedia-card-symbol">⚔</span>
+      <strong>Armes et armures</strong>
+      <small>Équipements et artefacts</small>
+    </button>
 
-        <article class="panel encyclopedia-tile">
-          <span class="card-icon">✧</span>
-          <h3>Secrets</h3>
-          <p class="muted">Mystères et trésors</p>
-        </article>
+    <button class="encyclopedia-card" data-category="alchemy">
+      <span class="encyclopedia-card-symbol">⚗</span>
+      <strong>Alchimie</strong>
+      <small>Ingrédients et recettes</small>
+    </button>
 
-      </div>
-    </section>
+    <button class="encyclopedia-card" data-category="locations">
+      <span class="encyclopedia-card-symbol">⌖</span>
+      <strong>Lieux</strong>
+      <small>Villes, ruines et donjons</small>
+    </button>
+
+    <button class="encyclopedia-card" data-category="books">
+      <span class="encyclopedia-card-symbol">📖</span>
+      <strong>Livres et savoirs</strong>
+      <small>Textes, légendes et histoire</small>
+    </button>
+
+  </div>
+
+  <div class="panel encyclopedia-discovery">
+    <p class="eyebrow">VOTRE COLLECTION</p>
+    <h3>Un monde à découvrir</h3>
+    <p class="muted">
+      Vos découvertes et vos entrées consultées
+      trouveront progressivement leur place dans ces archives.
+    </p>
+  </div>
+
+</section>
+
 
     <!-- ATLAS -->
     <section class="view" id="view-atlas">
