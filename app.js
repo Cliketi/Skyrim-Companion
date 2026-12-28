@@ -666,28 +666,27 @@ function renderCharacterProfile() {
    ========================================= */
 
 function addCharacter() {
-  const name = prompt(
-    "Quel nom souhaites-tu donner à ton personnage ?"
-  );
+  const form = document.getElementById("character-form");
 
-  if (name === null) return;
+  if (!form) return;
 
-  if (!name.trim()) {
+  form.hidden = false;
+  document.getElementById("character-name").focus();
+}
+
+function saveNewCharacter() {
+  const name = document.getElementById("character-name").value.trim();
+  const race = document.getElementById("character-race").value;
+  const roleplay = document.getElementById("character-roleplay").value.trim();
+
+  if (!name) {
     alert("Le personnage doit avoir un nom.");
     return;
   }
 
-  const race = prompt(
-    "Quelle est sa race ? (Facultatif)"
-  );
-
-  const roleplay = prompt(
-    "Quel est son roleplay ? Laisse vide si tu souhaites jouer librement."
-  );
-
-  const character = createCharacter(name.trim(), {
-    race: race ? race.trim() : "",
-    roleplay: roleplay ? roleplay.trim() : ""
+  const character = createCharacter(name, {
+    race,
+    roleplay
   });
 
   appData.characters.push(character);
@@ -695,12 +694,35 @@ function addCharacter() {
   saveData();
   setActiveCharacter(character.id);
 
+  document.getElementById("character-form").hidden = true;
+
+  document.getElementById("character-name").value = "";
+  document.getElementById("character-race").value = "";
+  document.getElementById("character-roleplay").value = "";
+
   navigateTo("characters");
+}
+
+function cancelCharacterCreation() {
+  document.getElementById("character-form").hidden = true;
+
+  document.getElementById("character-name").value = "";
+  document.getElementById("character-race").value = "";
+  document.getElementById("character-roleplay").value = "";
 }
 
 document
   .getElementById("add-character-button")
   .addEventListener("click", addCharacter);
+
+document
+  .getElementById("save-character-button")
+  .addEventListener("click", saveNewCharacter);
+
+document
+  .getElementById("cancel-character-button")
+  .addEventListener("click", cancelCharacterCreation);
+
 
 /* =========================================
    RECHERCHE
