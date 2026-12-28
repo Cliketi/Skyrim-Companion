@@ -906,3 +906,171 @@ input {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================
+   PAYSAGE NORDIQUE — ACCUEIL
+   ========================================= */
+
+/* PAYSAGE NORDIQUE — ACCUEIL */
+
+.home-hero-enhanced {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 390px;
+  display: flex;
+  align-items: flex-end;
+  background:
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(151, 174, 178, 0.30),
+      transparent 42%
+    ),
+    linear-gradient(
+      180deg,
+      #101c2a 0%,
+      #1d3445 42%,
+      #526b76 76%,
+      #182b36 100%
+    );
+  border: 1px solid rgba(201, 170, 105, 0.55);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35),
+    inset 0 0 45px rgba(0, 0, 0, 0.25);
+}
+
+.home-hero-enhanced::before,
+.home-hero-enhanced::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-hero-enhanced::before {
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 30%,
+      rgba(10, 20, 29, 0.20) 65%,
+      rgba(8, 15, 22, 0.88) 100%
+    ),
+    linear-gradient(
+      132deg,
+      transparent 35%,
+      rgba(210, 222, 220, 0.12) 36%,
+      transparent 37%
+    );
+}
+
+.home-hero-enhanced::after {
+  z-index: -1;
+  opacity: 0.9;
+  background:
+    linear-gradient(
+      145deg,
+      transparent 48%,
+      #263b49 48.2%,
+      #263b49 55%,
+      transparent 55.2%
+    ),
+    linear-gradient(
+      35deg,
+      transparent 43%,
+      #354d5b 43.2%,
+      #354d5b 53%,
+      transparent 53.2%
+    ),
+    linear-gradient(
+      155deg,
+      transparent 56%,
+      #71858a 56.2%,
+      #71858a 61%,
+      transparent 61.2%
+    );
+}
+
+.hero-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      155deg,
+      transparent 49%,
+      #152b3a 49.2%,
+      #152b3a 64%,
+      transparent 64.2%
+    ),
+    linear-gradient(
+      25deg,
+      transparent 45%,
+      #263f50 45.2%,
+      #263f50 62%,
+      transparent 62.2%
+    ),
+    linear-gradient(
+      145deg,
+      transparent 60%,
+      #819196 60.2%,
+      #819196 63%,
+      transparent 63.2%
+    );
+}
+
+.hero-artwork-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 18, 29, 0.08),
+      rgba(9, 18, 29, 0.22) 45%,
+      rgba(7, 13, 19, 0.88)
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 30px 24px;
+}
+
+.hero-content h2 {
+  color: #f3ead6;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+}
+
+.hero-content .muted {
+  color: #d0d5d2;
+  max-width: 420px;
+}
+
+.hero-rune {
+  position: absolute;
+  top: 24px;
+  right: 25px;
+  color: rgba(224, 192, 126, 0.65);
+  font-size: 42px;
+  text-shadow: 0 0 22px rgba(224, 192, 126, 0.25);
+}
+
+.hero-location {
+  position: absolute;
+  top: 28px;
+  left: 24px;
+  color: rgba(235, 222, 193, 0.78);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.hero-divider {
+  display: inline-block;
+  margin-top: 12px;
+  color: #c9aa69;
+  letter-spacing: 3px;
+}
