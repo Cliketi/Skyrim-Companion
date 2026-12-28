@@ -421,6 +421,7 @@ function renderCharacterList() {
   );
 
   container.replaceChildren();
+   
    renderCharacterProfile();
 
   appData.characters.forEach(character => {
