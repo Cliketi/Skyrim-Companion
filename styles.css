@@ -1365,3 +1365,59 @@ input {
     padding: 10px 6px;
   }
 }
+
+
+/* =========================================
+   ENCYCLOPÉDIE — PAGES DES CATÉGORIES
+   ========================================= */
+
+.encyclopedia-category-view {
+  margin-top: 20px;
+}
+
+.encyclopedia-category-view[hidden] {
+  display: none !important;
+}
+
+.encyclopedia-category-view .secondary-button {
+  margin-bottom: 14px;
+}
+
+.encyclopedia-category-panel {
+  padding: 22px;
+  color: #30291f;
+  background:
+    linear-gradient(145deg, #e1d0aa, #bba77e);
+  border: 1px solid #aa8954;
+  border-radius: 6px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.encyclopedia-category-panel h3 {
+  margin: 10px 0;
+  color: #382d20;
+  font-size: 1.4rem;
+}
+
+.encyclopedia-category-panel .eyebrow {
+  color: #79613d;
+}
+
+.encyclopedia-category-panel .muted {
+  color: #5d5140;
+  line-height: 1.6;
+}
+
+.encyclopedia-category-panel .panel-ornament {
+  margin: 20px 0;
+  color: #927448;
+  text-align: center;
+}
+
+#view-encyclopedia.category-open .encyclopedia-search,
+#view-encyclopedia.category-open .encyclopedia-feature,
+#view-encyclopedia.category-open .encyclopedia-heading,
+#view-encyclopedia.category-open .encyclopedia-grid,
+#view-encyclopedia.category-open .encyclopedia-discovery {
+  display: none;
+}
