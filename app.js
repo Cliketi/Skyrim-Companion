@@ -711,7 +711,11 @@ function navigateTo(viewName) {
   if (viewName === "characters") {
     renderCharacterList();
   }
-
+ 
+   if (viewName === "library") {
+    renderLibraryRecords();
+  }
+   
   window.scrollTo({
     top: 0,
     behavior: "smooth"
