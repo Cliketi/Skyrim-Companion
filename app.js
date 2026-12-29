@@ -7,7 +7,7 @@
 "use strict";
 
 const APP_VERSION = "1.0.0";
-const DATA_VERSION = 1;
+const DATA_VERSION = 2;
 const STORAGE_KEY = "skyrim_companion_data";
 
 /* =========================================
