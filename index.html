@@ -715,6 +715,116 @@
         + Créer une fiche
       </button>
 
+      <div id="library-record-form-container" hidden>
+  <form id="library-record-form" class="panel">
+
+    <p class="eyebrow">NOUVELLE ENTRÉE</p>
+    <h3>Créer une fiche</h3>
+
+    <label for="library-record-title">Nom de la fiche</label>
+    <input
+      type="text"
+      id="library-record-title"
+      required
+      placeholder="Ex. : Dragon ancien"
+    >
+
+    <label for="library-record-category">Catégorie</label>
+    <input
+      type="text"
+      id="library-record-category"
+      placeholder="Ex. : Créature, ingrédient, lieu..."
+    >
+
+    <label for="library-record-description">Description</label>
+    <textarea
+      id="library-record-description"
+      rows="4"
+      placeholder="Décrivez cette découverte..."
+    ></textarea>
+
+    <label for="library-record-location">Localisation</label>
+    <input
+      type="text"
+      id="library-record-location"
+      placeholder="Ex. : Bordeciel, Blancherive..."
+    >
+
+    <label for="library-record-tags">Mots-clés</label>
+    <input
+      type="text"
+      id="library-record-tags"
+      placeholder="Séparez les mots-clés par des virgules"
+    >
+
+    <label for="library-record-notes">Notes personnelles</label>
+    <textarea
+      id="library-record-notes"
+      rows="3"
+      placeholder="Ajoutez vos observations..."
+    ></textarea>
+
+    <div class="section-heading">
+      <h3>Modules de destination</h3>
+    </div>
+
+    <p class="muted">
+      Sélectionnez un ou plusieurs modules dans lesquels cette fiche apparaîtra.
+    </p>
+
+    <label>
+      <input type="checkbox" name="library-module" value="encyclopedia">
+      Encyclopédie
+    </label>
+
+    <label>
+      <input type="checkbox" name="library-module" value="bestiary">
+      Bestiaire
+    </label>
+
+    <label>
+      <input type="checkbox" name="library-module" value="alchemy">
+      Alchimie
+    </label>
+
+    <label>
+      <input type="checkbox" name="library-module" value="atlas">
+      Atlas
+    </label>
+
+    <label>
+      <input type="checkbox" name="library-module" value="equipment">
+      Équipement
+    </label>
+
+    <label>
+      <input type="checkbox" name="library-module" value="quests">
+      Quêtes
+    </label>
+
+    <label for="library-record-primary-module">
+      Module principal
+    </label>
+
+    <select id="library-record-primary-module">
+      <option value="">Choisir après sélection des modules</option>
+    </select>
+
+    <button type="submit" class="primary-button">
+      Enregistrer la fiche
+    </button>
+
+    <button
+      type="button"
+      class="secondary-button"
+      id="cancel-library-record-button"
+    >
+      Annuler
+    </button>
+
+  </form>
+</div>
+     
       <div id="library-record-list">
         <article class="panel">
           <p class="muted">
