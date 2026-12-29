@@ -162,6 +162,77 @@ function renderLibraryRecords() {
   });
 }
 
+function initializeLibraryForm() {
+  const openButton = document.getElementById(
+    "add-library-record-button"
+  );
+
+  const formContainer = document.getElementById(
+    "library-record-form-container"
+  );
+
+  const form = document.getElementById(
+    "library-record-form"
+  );
+
+  const cancelButton = document.getElementById(
+    "cancel-library-record-button"
+  );
+
+  const moduleCheckboxes = document.querySelectorAll(
+    'input[name="library-module"]'
+  );
+
+  const primaryModuleSelect = document.getElementById(
+    "library-record-primary-module"
+  );
+
+  if (
+    !openButton ||
+    !formContainer ||
+    !form ||
+    !cancelButton ||
+    !primaryModuleSelect
+  ) return;
+
+  openButton.addEventListener("click", () => {
+    formContainer.hidden = false;
+    openButton.hidden = true;
+  });
+
+  cancelButton.addEventListener("click", () => {
+    form.reset();
+    formContainer.hidden = true;
+    openButton.hidden = false;
+  });
+
+  moduleCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", () => {
+      const selectedModules = Array.from(moduleCheckboxes)
+        .filter(item => item.checked)
+        .map(item => item.value);
+
+      const previousSelection = primaryModuleSelect.value;
+
+      primaryModuleSelect.replaceChildren();
+
+      selectedModules.forEach(module => {
+        const option = document.createElement("option");
+        option.value = module;
+        option.textContent = moduleCheckboxes.length
+          ? moduleCheckboxes[Array.from(moduleCheckboxes).findIndex(item => item.value === module)].parentElement.textContent.trim()
+          : module;
+
+        primaryModuleSelect.appendChild(option);
+      });
+
+      if (selectedModules.includes(previousSelection)) {
+        primaryModuleSelect.value = previousSelection;
+      }
+    });
+  });
+}
+
 function addLibraryRecord(options = {}) {
   const record = createLibraryRecord(options);
 
