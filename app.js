@@ -771,10 +771,126 @@ function exportCharacterData() {
 
   URL.revokeObjectURL(url);
 }
+async function importCharacterData(file) {
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const backup = JSON.parse(text);
+
+    if (
+      !backup ||
+      !Array.isArray(backup.characters) ||
+      backup.characters.length === 0
+    ) {
+      throw new Error("Sauvegarde invalide.");
+    }
+
+    const validCharacters = backup.characters.every(
+      character =>
+        character &&
+        typeof character.id === "string" &&
+        character.identity &&
+        typeof character.identity === "object" &&
+        character.skills &&
+        typeof character.skills === "object"
+    );
+
+    if (!validCharacters) {
+      throw new Error("Les données des personnages sont incomplètes.");
+    }
+
+    const defaultData = createInitialData();
+
+    const characters = backup.characters.map(
+      (savedCharacter, index) => {
+        const identity = savedCharacter.identity;
+
+        const defaultCharacter = createCharacter(
+          identity.name || `Personnage ${index + 1}`,
+          {
+            race: identity.race,
+            level: identity.level,
+            difficulty: identity.difficulty,
+            roleplay: identity.roleplay
+          }
+        );
+
+        return mergeMissingData(
+          defaultCharacter,
+          savedCharacter
+        );
+      }
+    );
+
+    const restoredData = mergeMissingData(
+      defaultData,
+      {
+        ...backup,
+        characters
+      }
+    );
+
+    const ids = characters.map(character => character.id);
+
+    if (new Set(ids).size !== ids.length) {
+      throw new Error("Identifiants de personnages en double.");
+    }
+
+    if (!ids.includes(restoredData.activeCharacterId)) {
+      restoredData.activeCharacterId = characters[0].id;
+    }
+
+    const confirmation = confirm(
+      `Cette sauvegarde contient ${characters.length} personnage(s).\n\nElle remplacera les données actuellement présentes dans Skyrim Companion.\n\nContinuer ?`
+    );
+
+    if (!confirmation) return;
+
+    const previousData = appData;
+    appData = restoredData;
+
+    if (!saveData()) {
+      appData = previousData;
+      return;
+    }
+
+    updateDashboard();
+    renderCharacterList();
+
+    alert(
+      "Restauration réussie ! Tes personnages ont été récupérés."
+    );
+
+  } catch (error) {
+    console.error("Erreur d'importation :", error);
+
+    alert(
+      "Impossible d'importer cette sauvegarde. Les données actuelles n'ont pas été remplacées."
+    );
+  }
+}
 
 document
   .getElementById("export-data-button")
   ?.addEventListener("click", exportCharacterData);
+document
+  .getElementById("import-data-button")
+  ?.addEventListener("click", () => {
+    document.getElementById("import-data-file")?.click();
+  });
+
+document
+  .getElementById("import-data-file")
+  ?.addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    await importCharacterData(file);
+
+    event.target.value = "";
+  });
 
 function initializeApp() {
   validateActiveCharacter();
