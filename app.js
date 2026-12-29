@@ -1414,6 +1414,8 @@ function initializeApp() {
   validateActiveCharacter();
   updateDashboard();
   renderCharacterList();
+  initializeLibraryForm();
+  renderLibraryRecords();
   saveData();
 
   console.log(
