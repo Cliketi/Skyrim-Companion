@@ -9,13 +9,24 @@
 const APP_VERSION = "1.0.0";
 const DATA_VERSION = 2;
 const STORAGE_KEY = "skyrim_companion_data";
+
 function createLibraryRecord(options = {}) {
   const now = new Date().toISOString();
+
+  const modules = Array.isArray(options.modules)
+    ? [...new Set(options.modules)]
+    : ["encyclopedia"];
+
+  const primaryModule = modules.includes(options.primaryModule)
+    ? options.primaryModule
+    : modules[0];
 
   return {
     id: crypto.randomUUID(),
 
-    module: options.module || "encyclopedia",
+    modules,
+    primaryModule,
+
     title: options.title || "",
     category: options.category || "",
 
