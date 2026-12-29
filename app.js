@@ -9,7 +9,31 @@
 const APP_VERSION = "1.0.0";
 const DATA_VERSION = 2;
 const STORAGE_KEY = "skyrim_companion_data";
+function createLibraryRecord(options = {}) {
+  const now = new Date().toISOString();
 
+  return {
+    id: crypto.randomUUID(),
+
+    module: options.module || "encyclopedia",
+    title: options.title || "",
+    category: options.category || "",
+
+    description: options.description || "",
+    location: options.location || "",
+    image: options.image || "",
+
+    tags: Array.isArray(options.tags)
+      ? options.tags
+      : [],
+
+    details: options.details || {},
+    notes: options.notes || "",
+
+    createdAt: now,
+    updatedAt: now
+  };
+}
 /* =========================================
    STRUCTURE DES DONNÉES
    ========================================= */
