@@ -161,9 +161,12 @@ function createInitialData() {
     characters: [character],
 
     shared: {
-      favorites: [],
-      encyclopediaNotes: []
-    },
+  favorites: [],
+  encyclopediaNotes: [],
+  library: {
+    records: []
+  }
+},
 
     settings: {
       theme: "nordic",
