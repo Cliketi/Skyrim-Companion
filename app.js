@@ -54,9 +54,13 @@ function getLibraryRecords(filters = {}) {
     .toLowerCase();
 
   return records.filter(record => {
+    const modules = Array.isArray(record.modules)
+      ? record.modules
+      : [record.module || "encyclopedia"];
+
     if (
       filters.module &&
-      record.module !== filters.module
+      !modules.includes(filters.module)
     ) {
       return false;
     }
