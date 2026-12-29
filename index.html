@@ -648,10 +648,21 @@
     Protège les données de tes personnages en conservant une copie de sauvegarde sur ton appareil.
   </p>
   <div class="panel-actions">
-    <button class="primary-button" id="export-data-button" type="button">
-      Exporter mes sauvegardes
-    </button>
-  </div>
+  <button class="primary-button" id="export-data-button" type="button">
+    Exporter mes sauvegardes
+  </button>
+
+  <button class="secondary-button" id="import-data-button" type="button">
+    Importer une sauvegarde
+  </button>
+
+  <input
+    type="file"
+    id="import-data-file"
+    accept=".json,application/json"
+    hidden
+  >
+</div>
   <p class="muted">
     L'exportation crée un fichier de sauvegarde sans modifier les données de l'application.
   </p>
