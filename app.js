@@ -212,7 +212,30 @@ function mergeMissingData(defaults, saved) {
     ? defaults
     : saved;
 }
-const DATA_MIGRATIONS = {};
+const DATA_MIGRATIONS = {
+  1(data) {
+    const shared =
+      data.shared &&
+      typeof data.shared === "object" &&
+      !Array.isArray(data.shared)
+        ? data.shared
+        : {};
+
+    return {
+      ...data,
+      shared: {
+        ...shared,
+        library:
+          shared.library &&
+          typeof shared.library === "object"
+            ? shared.library
+            : {
+                records: []
+              }
+      }
+    };
+  }
+};
 
 function migrateData(data) {
   let currentVersion = Number.isInteger(data.dataVersion)
