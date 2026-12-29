@@ -355,16 +355,19 @@ function saveData(options = {}) {
   try {
     appData.version = APP_VERSION;
     appData.dataVersion = DATA_VERSION;
+
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify(appData)
     );
 
     dataLoadBlocked = false;
-     
-     return true;
+
+    return true;
+
   } catch (error) {
     console.error("Erreur de sauvegarde :", error);
+
     alert(
       "Impossible d'enregistrer les données. Vérifiez l'espace disponible sur votre téléphone."
     );
