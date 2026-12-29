@@ -202,6 +202,8 @@ function initializeLibraryForm() {
 
   cancelButton.addEventListener("click", () => {
     form.reset();
+    primaryModuleSelect.replaceChildren();
+
     formContainer.hidden = true;
     openButton.hidden = false;
   });
@@ -209,27 +211,93 @@ function initializeLibraryForm() {
   moduleCheckboxes.forEach(checkbox => {
     checkbox.addEventListener("change", () => {
       const selectedModules = Array.from(moduleCheckboxes)
-        .filter(item => item.checked)
-        .map(item => item.value);
+        .filter(item => item.checked);
 
       const previousSelection = primaryModuleSelect.value;
 
       primaryModuleSelect.replaceChildren();
 
-      selectedModules.forEach(module => {
+      selectedModules.forEach(checkbox => {
         const option = document.createElement("option");
-        option.value = module;
-        option.textContent = moduleCheckboxes.length
-          ? moduleCheckboxes[Array.from(moduleCheckboxes).findIndex(item => item.value === module)].parentElement.textContent.trim()
-          : module;
+
+        option.value = checkbox.value;
+        option.textContent =
+          checkbox.parentElement.textContent.trim();
 
         primaryModuleSelect.appendChild(option);
       });
 
-      if (selectedModules.includes(previousSelection)) {
+      if (selectedModules.some(item => item.value === previousSelection)) {
         primaryModuleSelect.value = previousSelection;
       }
     });
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const selectedModules = Array.from(moduleCheckboxes)
+      .filter(item => item.checked)
+      .map(item => item.value);
+
+    if (selectedModules.length === 0) {
+      alert("Sélectionnez au moins un module de destination.");
+      return;
+    }
+
+    const title = document.getElementById(
+      "library-record-title"
+    ).value.trim();
+
+    if (!title) return;
+
+    const primaryModule = selectedModules.includes(
+      primaryModuleSelect.value
+    )
+      ? primaryModuleSelect.value
+      : selectedModules[0];
+
+    const record = addLibraryRecord({
+      title,
+
+      category: document.getElementById(
+        "library-record-category"
+      ).value.trim(),
+
+      description: document.getElementById(
+        "library-record-description"
+      ).value.trim(),
+
+      location: document.getElementById(
+        "library-record-location"
+      ).value.trim(),
+
+      tags: document.getElementById(
+        "library-record-tags"
+      ).value
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(Boolean),
+
+      notes: document.getElementById(
+        "library-record-notes"
+      ).value.trim(),
+
+      modules: selectedModules,
+      primaryModule
+    });
+
+    if (!record) return;
+
+    form.reset();
+    primaryModuleSelect.replaceChildren();
+
+    formContainer.hidden = true;
+    openButton.hidden = false;
+
+    renderLibraryRecords();
+
+    alert("Fiche enregistrée dans votre bibliothèque.");
   });
 }
 
