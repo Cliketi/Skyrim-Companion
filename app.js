@@ -830,6 +830,7 @@ function exportCharacterData() {
 
   URL.revokeObjectURL(url);
 }
+ 
 async function importCharacterData(file) {
   if (!file) return;
 
@@ -859,9 +860,11 @@ async function importCharacterData(file) {
       throw new Error("Les données des personnages sont incomplètes.");
     }
 
+    const migratedBackup = migrateData(backup);
+
     const defaultData = createInitialData();
 
-    const characters = backup.characters.map(
+    const characters = migratedBackup.characters.map(
       (savedCharacter, index) => {
         const identity = savedCharacter.identity;
 
@@ -885,7 +888,7 @@ async function importCharacterData(file) {
     const restoredData = mergeMissingData(
       defaultData,
       {
-        ...backup,
+        ...migratedBackup,
         characters
       }
     );
@@ -899,6 +902,8 @@ async function importCharacterData(file) {
     if (!ids.includes(restoredData.activeCharacterId)) {
       restoredData.activeCharacterId = characters[0].id;
     }
+
+    restoredData.dataVersion = DATA_VERSION;
 
     const confirmation = confirm(
       `Cette sauvegarde contient ${characters.length} personnage(s).\n\nElle remplacera les données actuellement présentes dans Skyrim Companion.\n\nContinuer ?`
