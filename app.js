@@ -155,7 +155,7 @@ function createInitialData() {
 
   return {
     version: APP_VERSION,
-
+    dataVersion: DATA_VERSION,
     activeCharacterId: character.id,
 
     characters: [character],
@@ -212,72 +212,120 @@ function mergeMissingData(defaults, saved) {
     ? defaults
     : saved;
 }
+const DATA_MIGRATIONS = {};
+
+function migrateData(data) {
+  let currentVersion = Number.isInteger(data.dataVersion)
+    ? data.dataVersion
+    : 1;
+
+  if (currentVersion > DATA_VERSION || currentVersion < 1) {
+    throw new Error(
+      "Version des données incompatible."
+    );
+  }
+
+  let migratedData = { ...data };
+
+  while (currentVersion < DATA_VERSION) {
+    const migration = DATA_MIGRATIONS[currentVersion];
+
+    if (typeof migration !== "function") {
+      throw new Error(
+        `Migration manquante pour la version ${currentVersion}.`
+      );
+    }
+
+    migratedData = migration(migratedData);
+    currentVersion++;
+  }
+
+  migratedData.dataVersion = DATA_VERSION;
+
+  return migratedData;
+}
+
+let dataLoadBlocked = false;
 
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
 
-    if (saved) {
-      const data = JSON.parse(saved);
-
-      if (
-        data &&
-        Array.isArray(data.characters) &&
-        data.characters.length > 0
-      ) {
-        const defaultData = createInitialData();
-
-        const characters = data.characters.map(
-          (savedCharacter, index) => {
-            const identity = savedCharacter?.identity || {};
-
-            const defaultCharacter = createCharacter(
-              identity.name || `Personnage ${index + 1}`,
-              {
-                race: identity.race,
-                level: identity.level,
-                difficulty: identity.difficulty,
-                roleplay: identity.roleplay
-              }
-            );
-
-            return mergeMissingData(
-              defaultCharacter,
-              savedCharacter
-            );
-          }
-        );
-
-        const restoredData = mergeMissingData(
-          defaultData,
-          {
-            ...data,
-            characters
-          }
-        );
-
-        if (
-          !characters.some(
-            character =>
-              character.id === restoredData.activeCharacterId
-          )
-        ) {
-          restoredData.activeCharacterId = characters[0].id;
-        }
-
-        return restoredData;
-      }
+    if (saved === null) {
+      return createInitialData();
     }
+
+    const data = JSON.parse(saved);
+
+    if (
+      !data ||
+      !Array.isArray(data.characters) ||
+      data.characters.length === 0
+    ) {
+      throw new Error("Structure des données invalide.");
+    }
+
+    const migratedData = migrateData(data);
+
+    const defaultData = createInitialData();
+
+    const characters = migratedData.characters.map(
+      (savedCharacter, index) => {
+        const identity = savedCharacter?.identity || {};
+
+        const defaultCharacter = createCharacter(
+          identity.name || `Personnage ${index + 1}`,
+          {
+            race: identity.race,
+            level: identity.level,
+            difficulty: identity.difficulty,
+            roleplay: identity.roleplay
+          }
+        );
+
+        return mergeMissingData(
+          defaultCharacter,
+          savedCharacter
+        );
+      }
+    );
+
+    const restoredData = mergeMissingData(
+      defaultData,
+      {
+        ...migratedData,
+        characters
+      }
+    );
+
+    if (
+      !characters.some(
+        character =>
+          character.id === restoredData.activeCharacterId
+      )
+    ) {
+      restoredData.activeCharacterId = characters[0].id;
+    }
+
+    restoredData.dataVersion = DATA_VERSION;
+
+    return restoredData;
+
   } catch (error) {
+    dataLoadBlocked = true;
+
     console.error(
-      "Erreur de lecture des données :",
+      "Chargement des données interrompu pour protéger la sauvegarde :",
       error
     );
+
+    alert(
+      "Impossible de lire correctement les données enregistrées. Aucune sauvegarde existante ne sera écrasée. Utilisez votre fichier JSON de sauvegarde pour restaurer vos personnages."
+    );
+
+    return createInitialData();
   }
-
-  return createInitialData();
 }
-
 let appData = loadData();
 function validateActiveCharacter() {
   const characters = appData.characters || [];
@@ -295,16 +343,26 @@ function validateActiveCharacter() {
   }
 }
 
-function saveData() {
+function saveData(options = {}) {
+  if (dataLoadBlocked && !options.allowRecovery) {
+    alert(
+      "Sauvegarde bloquée pour protéger vos données. Restaurez un fichier JSON valide."
+    );
+
+    return false;
+  }
+
   try {
     appData.version = APP_VERSION;
-
+    appData.dataVersion = DATA_VERSION;
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify(appData)
     );
 
-    return true;
+    dataLoadBlocked = false;
+     
+     return true;
   } catch (error) {
     console.error("Erreur de sauvegarde :", error);
     alert(
@@ -851,7 +909,7 @@ async function importCharacterData(file) {
     const previousData = appData;
     appData = restoredData;
 
-    if (!saveData()) {
+    if (!saveData({ allowRecovery: true })) {
       appData = previousData;
       return;
     }
