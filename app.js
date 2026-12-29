@@ -34,6 +34,113 @@ function createLibraryRecord(options = {}) {
     updatedAt: now
   };
 }
+
+function getLibraryRecords(filters = {}) {
+  const records = appData.shared.library.records;
+
+  const search = String(filters.search || "")
+    .trim()
+    .toLowerCase();
+
+  return records.filter(record => {
+    if (
+      filters.module &&
+      record.module !== filters.module
+    ) {
+      return false;
+    }
+
+    if (
+      filters.category &&
+      record.category !== filters.category
+    ) {
+      return false;
+    }
+
+    if (!search) return true;
+
+    const searchableText = [
+      record.title,
+      record.category,
+      record.description,
+      record.location,
+      record.notes,
+      ...(record.tags || [])
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    return searchableText.includes(search);
+  });
+}
+
+function addLibraryRecord(options = {}) {
+  const record = createLibraryRecord(options);
+
+  appData.shared.library.records.push(record);
+
+  if (!saveData()) {
+    appData.shared.library.records.pop();
+    return null;
+  }
+
+  return record;
+}
+
+function updateLibraryRecord(id, updates = {}) {
+  const record = appData.shared.library.records.find(
+    item => item.id === id
+  );
+
+  if (!record) return false;
+
+  const previousRecord = { ...record };
+
+  Object.assign(record, updates);
+
+  record.id = previousRecord.id;
+  record.createdAt = previousRecord.createdAt;
+  record.updatedAt = new Date().toISOString();
+
+  if (!Array.isArray(record.tags)) {
+    record.tags = [];
+  }
+
+  if (
+    !record.details ||
+    typeof record.details !== "object" ||
+    Array.isArray(record.details)
+  ) {
+    record.details = {};
+  }
+
+  if (!saveData()) {
+    Object.assign(record, previousRecord);
+    return false;
+  }
+
+  return true;
+}
+
+function deleteLibraryRecord(id) {
+  const records = appData.shared.library.records;
+
+  const index = records.findIndex(
+    record => record.id === id
+  );
+
+  if (index === -1) return false;
+
+  const deletedRecord = records.splice(index, 1)[0];
+
+  if (!saveData()) {
+    records.splice(index, 0, deletedRecord);
+    return false;
+  }
+
+  return true;
+}
+
 /* =========================================
    STRUCTURE DES DONNÉES
    ========================================= */
