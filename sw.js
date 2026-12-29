@@ -1,7 +1,7 @@
 
 "use strict";
 
-const CACHE_NAME = "skyrim-companion-v7";
+const CACHE_NAME = "skyrim-companion-shell";
 
 const APP_SHELL = [
   "./",
@@ -26,7 +26,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
+            .filter((key) => key.startsWith("skyrim-companion-") && key !== CACHE_NAME)
             .map((key) => caches.delete(key))
         )
       )
@@ -44,24 +44,39 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
 
-      return fetch(request)
-        .then((response) => {
-          if (!response || !response.ok || response.type === "opaque") {
-            return response;
+      try {
+        const response = await fetch(request);
+
+        if (response && response.ok && response.type !== "opaque") {
+          await cache.put(request, response.clone());
+        }
+
+        return response;
+
+      } catch (error) {
+        const cached = await cache.match(request);
+
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+          const fallback = await cache.match("./index.html");
+
+          if (fallback) return fallback;
+        }
+
+        return new Response(
+          "Contenu indisponible hors connexion.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
           }
-
-          const copy = response.clone();
-
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, copy);
-          });
-
-          return response;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
+        );
+      }
+    })()
   );
 });
