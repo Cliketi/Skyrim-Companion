@@ -89,6 +89,79 @@ function getLibraryRecords(filters = {}) {
   });
 }
 
+function renderLibraryRecords() {
+  const container = document.getElementById(
+    "library-record-list"
+  );
+
+  if (!container) return;
+
+  const records = getLibraryRecords();
+
+  container.replaceChildren();
+
+  if (records.length === 0) {
+    const emptyPanel = document.createElement("article");
+    emptyPanel.className = "panel";
+
+    const message = document.createElement("p");
+    message.className = "muted";
+    message.textContent =
+      "Aucune fiche pour le moment. Créez votre première fiche pour enrichir votre bibliothèque.";
+
+    emptyPanel.appendChild(message);
+    container.appendChild(emptyPanel);
+
+    return;
+  }
+
+  const moduleNames = {
+    encyclopedia: "Encyclopédie",
+    bestiary: "Bestiaire",
+    alchemy: "Alchimie",
+    atlas: "Atlas",
+    equipment: "Équipement",
+    quests: "Quêtes"
+  };
+
+  records.forEach(record => {
+    const panel = document.createElement("article");
+    panel.className = "panel library-record-card";
+
+    const title = document.createElement("h3");
+    title.textContent = record.title || "Fiche sans titre";
+
+    const category = document.createElement("p");
+    category.className = "eyebrow";
+    category.textContent = record.category || "Sans catégorie";
+
+    const description = document.createElement("p");
+    description.className = "muted";
+    description.textContent =
+      record.description || "Aucune description renseignée.";
+
+    const destinations = document.createElement("p");
+    destinations.className = "muted";
+
+    const modules = Array.isArray(record.modules)
+      ? record.modules
+      : [record.module || "encyclopedia"];
+
+    destinations.textContent =
+      "Modules : " +
+      modules.map(module => moduleNames[module] || module).join(", ");
+
+    panel.append(
+      category,
+      title,
+      description,
+      destinations
+    );
+
+    container.appendChild(panel);
+  });
+}
+
 function addLibraryRecord(options = {}) {
   const record = createLibraryRecord(options);
 
