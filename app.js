@@ -904,42 +904,29 @@ async function importCharacterData(file) {
   try {
     const text = await file.text();
     const backup = JSON.parse(text);
-const backupFormatVersion = Number.isInteger(
-  backup?.backupFormatVersion
-)
-  ? backup.backupFormatVersion
-  : 1;
 
-if (backupFormatVersion !== 1) {
-  throw new Error(
-    "Format de sauvegarde incompatible."
-  );
-}
+    const backupFormatVersion = Number.isInteger(
+      backup?.backupFormatVersion
+    )
+      ? backup.backupFormatVersion
+      : 1;
 
-validateBackup(backup);
-    if (
-      !backup ||
-      !Array.isArray(backup.characters) ||
-      backup.characters.length === 0
-    ) {
-      throw new Error("Sauvegarde invalide.");
+    if (backupFormatVersion !== 1) {
+      throw new Error(
+        "Format de sauvegarde incompatible."
+      );
     }
 
-    const validCharacters = backup.characters.every(
-      character =>
-        character &&
-        typeof character.id === "string" &&
-        character.identity &&
-        typeof character.identity === "object" &&
-        character.skills &&
-        typeof character.skills === "object"
-    );
+    validateBackup(backup);
 
-    if (!validCharacters) {
-      throw new Error("Les données des personnages sont incomplètes.");
-    }
+    const {
+      backupFormatVersion: ignoredFormatVersion,
+      exportedAt,
+      appName,
+      ...backupData
+    } = backup;
 
-    const migratedBackup = migrateData(backup);
+    const migratedBackup = migrateData(backupData);
 
     const defaultData = createInitialData();
 
@@ -972,13 +959,12 @@ validateBackup(backup);
       }
     );
 
-    const ids = characters.map(character => character.id);
-
-    if (new Set(ids).size !== ids.length) {
-      throw new Error("Identifiants de personnages en double.");
-    }
-
-    if (!ids.includes(restoredData.activeCharacterId)) {
+    if (
+      !characters.some(
+        character =>
+          character.id === restoredData.activeCharacterId
+      )
+    ) {
       restoredData.activeCharacterId = characters[0].id;
     }
 
@@ -1013,6 +999,7 @@ validateBackup(backup);
     );
   }
 }
+
 
 document
   .getElementById("export-data-button")
