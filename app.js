@@ -244,7 +244,43 @@ function migrateData(data) {
 
   return migratedData;
 }
+function validateBackup(backup) {
+  if (
+    !backup ||
+    !Array.isArray(backup.characters) ||
+    backup.characters.length === 0
+  ) {
+    throw new Error("Sauvegarde invalide.");
+  }
 
+  const validCharacters = backup.characters.every(
+    character =>
+      character &&
+      typeof character.id === "string" &&
+      character.identity &&
+      typeof character.identity === "object" &&
+      character.skills &&
+      typeof character.skills === "object"
+  );
+
+  if (!validCharacters) {
+    throw new Error(
+      "Les données des personnages sont incomplètes."
+    );
+  }
+
+  const ids = backup.characters.map(
+    character => character.id
+  );
+
+  if (new Set(ids).size !== ids.length) {
+    throw new Error(
+      "Identifiants de personnages en double."
+    );
+  }
+
+  return true;
+}
 let dataLoadBlocked = false;
 
 function loadData() {
@@ -810,29 +846,57 @@ document
    ========================================= */
 
 function exportCharacterData() {
-  const backup = {
-    ...appData,
-    exportedAt: new Date().toISOString(),
-    appName: "Skyrim Companion"
-  };
+  try {
+    if (
+      !appData ||
+      !Array.isArray(appData.characters) ||
+      appData.characters.length === 0
+    ) {
+      throw new Error("Aucun personnage à sauvegarder.");
+    }
 
-  const json = JSON.stringify(backup, null, 2);
-  const blob = new Blob([json], {
-    type: "application/json"
-  });
+    const backup = {
+      ...appData,
+      version: APP_VERSION,
+      dataVersion: DATA_VERSION,
+      backupFormatVersion: 1,
+      exportedAt: new Date().toISOString(),
+      appName: "Skyrim Companion"
+    };
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
+    const json = JSON.stringify(backup, null, 2);
 
-  link.href = url;
-  link.download = "skyrim-companion-sauvegarde.json";
+    const blob = new Blob([json], {
+      type: "application/json"
+    });
 
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
 
-  URL.revokeObjectURL(url);
+    link.href = url;
+    link.download = "skyrim-companion-sauvegarde.json";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    return true;
+
+  } catch (error) {
+    console.error("Erreur d'exportation :", error);
+
+    alert(
+      "Impossible de créer la sauvegarde. Tes données enregistrées n'ont pas été modifiées."
+    );
+
+    return false;
+  }
 }
+
  
 async function importCharacterData(file) {
   if (!file) return;
@@ -840,7 +904,19 @@ async function importCharacterData(file) {
   try {
     const text = await file.text();
     const backup = JSON.parse(text);
+const backupFormatVersion = Number.isInteger(
+  backup?.backupFormatVersion
+)
+  ? backup.backupFormatVersion
+  : 1;
 
+if (backupFormatVersion !== 1) {
+  throw new Error(
+    "Format de sauvegarde incompatible."
+  );
+}
+
+validateBackup(backup);
     if (
       !backup ||
       !Array.isArray(backup.characters) ||
