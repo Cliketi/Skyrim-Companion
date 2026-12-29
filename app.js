@@ -903,15 +903,41 @@ function initializeApp() {
   );
 }
 
-initializeApp();if ("serviceWorker" in navigator) {
+
+initializeApp();
+
+if ("serviceWorker" in navigator) {
+  const hadController = Boolean(
+    navigator.serviceWorker.controller
+  );
+
+  let refreshing = false;
+
+  navigator.serviceWorker.addEventListener(
+    "controllerchange",
+    () => {
+      if (!hadController || refreshing) return;
+
+      refreshing = true;
+      window.location.reload();
+    }
+  );
+
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("./sw.js")
-      .then(() => {
-        console.log("Skyrim Companion : mode hors connexion activé.");
+      .then((registration) => {
+        registration.update();
+
+        console.log(
+          "Skyrim Companion : vérification des mises à jour effectuée."
+        );
       })
       .catch((error) => {
-        console.error("Erreur du service worker :", error);
+        console.error(
+          "Erreur du service worker :",
+          error
+        );
       });
   });
 }
